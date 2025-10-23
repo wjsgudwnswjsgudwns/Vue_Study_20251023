@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+    <link rel="stylesheet" href="style.css" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="app">
+      <h2>나의 할일 목록</h2>
+      <div class="input-area">
+        <input v-model="newTodo" placeholder="할 일을 입력하세요" />
+        <button @click="addTodo" class="add-btn">추가</button>
+      </div>
+      <ul>
+        <li v-for="(todo, index) in todos" : key="index">
+          <span>{{todo}}</span>
+          <button class="delete-btn" @click="removeTodo(index)">삭제</button>
+        </li>
+      </ul>
+    </div>
+
+    <script>
+      new Vue({
+        el: "#app",
+        data: {
+          newTodo: "",
+          todos: ["Vue 공부하기", "점심먹기"],
+        },
+        methods: {
+          addTodo() {
+            if (this.newTodo.trim() === "") {
+              alert("할일을 입력하세요");
+            }
+            this.todos.push(this.newTodo);
+            this.newTodo = "";
+          },
+          removeTodo(index) {
+            this.todos.splice(index, 1);
+          },
+        },
+      });
+    </script>
+  </body>
+</html>

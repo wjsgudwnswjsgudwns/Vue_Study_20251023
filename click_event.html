@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="app">
+      <h1>현재 카운트 : {{count}}</h1>
+
+      <button v-on:click="increase">증가</button>
+      <button @click="count--">감소</button>
+      <button @click="increase">증가2</button>
+    </div>
+    <script>
+      new Vue({
+        el: "#app",
+        data: { count: 0 },
+        methods: {
+          increase() {
+            this.count++;
+          },
+        },
+      });
+    </script>
+  </body>
+</html>
